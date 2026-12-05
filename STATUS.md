@@ -13,7 +13,8 @@ Origem: e-mail da Univesp de 03/12 ("Enade 2026: orientações para ingressantes
 - Live de 04/12 (19h): a gravação não aparece nas transmissões nem na busca "enade" do canal `@univesptv` em 05/12 (só lives de 2021 a 2024). Pode estar não listada. Não vale caçar: era para os 5 cursos.
 - E-mails do ChatGPT (02 e 04/12): marketing. Indicam conta ChatGPT criada com o e-mail institucional. Nada no repositório usa essa conta. A limpeza da caixa fica com a skill `sec-hotmail`.
 
-- [ ] Abrir enade.inep.gov.br com o gov.br e confirmar que não há inscrição como ingressante; se houver, preencher o questionário (prazo 2026-12-18)
+- [x] Sistema Enade conferido em 05/12 pelo Chrome dele: o gov.br autenticou, mas o Enade respondeu "Não foi possível cadastrar o Usuário. Entre em contato com a Equipe do ENADE." Lido como **sem inscrição pela Univesp** (o ingressante inscrito entra ali para responder o questionário). Junto com a portaria, o edital e o e-mail da Univesp, assunto encerrado. Se um dia o Portal do Aluno ou o histórico apontar "irregular no Enade 2026", perguntar ao SAE; o edital ainda aceita o questionário até 01/08/2027.
+- **Conta ChatGPT:** busca "openai OR chatgpt" na caixa da Univesp (05/12) achou só 5 propagandas e 1 aviso de política de privacidade (28/07/2026). Nenhum recibo nem aviso de assinatura: tudo indica plano gratuito. Plano exato só em chatgpt.com > Configurações > Conta.
 - [ ] Decidir se mantém a conta ChatGPT ligada ao e-mail da Univesp (descadastrar dos e-mails de marketing em Configurações > Notificações)
 
 ## Última sessão: 26 e 27/11/2026 (PC do trabalho), varredura ao vivo, robô de notas e limpeza
