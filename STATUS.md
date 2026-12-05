@@ -1,5 +1,15 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
+## 05/12/2026 (tarde): matrícula 2027/1 e notas, conferido ao vivo
+
+**Próximo passo:** reconferir o Portal do Aluno em 11/12 (médias de COM170, MMB002 e INT100). Renovar a matrícula de 08 a 12/01/2027.
+
+- **Renovação de matrícula 2027/1: confirmada em fonte oficial.** Manual do Aluno (apps.univesp.br/manual-do-aluno, "Oferta de disciplinas", 1º Semestre de 2027): "De 8 a 12 de janeiro", Portal do Aluno > Matrícula > Matrícula/Renovação, conferir as disciplinas e **confirmar**. O calendário acadêmico ainda não traz essa linha para 2027 (em 2026 a renovação do 1º semestre foi de 8 a 14/01). Tutorial atualizado sai antes do período. Divergência de disciplina: falar com o SAE durante o período.
+- **Portal do Aluno (05/12, 13h50):** matrícula Ativa, situação REGULAR. COM100, SOC100 e LET110 aprovados com média lançada. COM170, MMB002 e INT100 seguem "Cursando", com "Média: -" e a coluna PROVA vazia no boletim (o "(Em Recuperação)" é o alarme falso já conhecido). As médias **não saíram em 04/12** como os colegas disseram.
+- **Sistema de Provas (05/12):** as provas de 17/11 de COM170, MMB002 e INT100 estão corrigidas, com nota (valores fora do git). Falta só o Portal lançar.
+- **Recados do Portal:** 2 não lidos, ambos lembretes de prova de 04 e 05/11. Nada de matrícula.
+- **AVA:** notificações sem nada novo (a mais recente tem 35 dias).
+
 ## 05/12/2026: Enade 2026 e e-mails da caixa da Univesp
 
 Origem: e-mail da Univesp de 03/12 ("Enade 2026: orientações para ingressantes"), que manda preencher o Questionário do Estudante até 18/12/2026 e cita só **Letras, Matemática, Pedagogia, Engenharia de Computação e Engenharia de Produção**.
@@ -41,8 +51,8 @@ Grupos do WhatsApp (novidades desde 23/11):
 - G4: só o quadro de datas pós-prova. Alunos, polo e Turma 2026: nada novo relevante.
 
 - [ ] Transferência de polo, só se quiser mudar (prazo 2026-11-27)
-- [ ] Conferir médias oficiais no Portal do Aluno (prazo 2026-12-04)
-- [ ] Renovar matrícula 2027/1 (prazo 2027-01-12)
+- [ ] Conferir médias oficiais de COM170, MMB002 e INT100 no Portal do Aluno; em 05/12 ainda sem média (prazo 2026-12-11)
+- [ ] Renovar matrícula 2027/1 no Portal > Matrícula > Matrícula/Renovação, de 08 a 12/01 (confirmado no Manual do Aluno em 05/12) (prazo 2027-01-12)
 - [ ] Atividades complementares: juntar todos os certificados (inclusive o do EDUCATHON) e ler o regulamento antes de enviar o relatório único
 
 ## 24/11/2026 (PC do trabalho), robô de notas, login sem celular e Outlook lido
