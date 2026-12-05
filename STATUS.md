@@ -9,6 +9,7 @@
 - **Sistema de Provas (05/12):** as provas de 17/11 de COM170, MMB002 e INT100 estão corrigidas, com nota (valores fora do git). Falta só o Portal lançar.
 - **Recados do Portal:** 2 não lidos, ambos lembretes de prova de 04 e 05/11. Nada de matrícula.
 - **AVA:** notificações sem nada novo (a mais recente tem 35 dias).
+- **Lembrete da renovação:** a tarefa do SecretárioTask de 23/11 virou "Univesp: renovar matrícula 2027/1 (08 a 12/01/2027)", vence 08/01/2027 9h, prioridade 9. A memória do Claude neste projeto também ficou com a regra de lembrar a renovação logo na abertura de sessão de 08 a 12/01/2027.
 
 ## 05/12/2026: Enade 2026 e e-mails da caixa da Univesp
 
