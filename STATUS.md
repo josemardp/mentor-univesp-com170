@@ -1,5 +1,21 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
+## 05/12/2026: Enade 2026 e e-mails da caixa da Univesp
+
+Origem: e-mail da Univesp de 03/12 ("Enade 2026: orientações para ingressantes"), que manda preencher o Questionário do Estudante até 18/12/2026 e cita só **Letras, Matemática, Pedagogia, Engenharia de Computação e Engenharia de Produção**.
+
+**Conclusão: o Questionário do Estudante não é obrigatório para o Bacharelado em IA, salvo prova em contrário no Sistema Enade.**
+- Portaria MEC nº 276/2026, art. 1º e 3º: o Enade 2026 só vale para cursos ligados a uma das 40 áreas, pelo rótulo Cine do e-MEC. Inteligência Artificial não é área. Bacharelados da lista: Eng. Civil, Produção, Mecânica, Elétrica, Computação, Química, Controle e Automação, Ambiental, Alimentos, Arquitetura, Sistemas de Informação, Ciência da Computação, Biologia, Química.
+- Edital Inep nº 61/2026 (bacharelados), item 5.1.1: ingressante habilitado é quem começou em 2026, com até 25% da carga horária, **em curso vinculado a uma dessas áreas**. Item 3.3: o questionário só é obrigatório para quem foi **inscrito pela IES**.
+- O e-mail da própria Univesp (a IES é quem inscreve) lista só os 5 cursos acima. IA, Ciência de Dados e TI ficam de fora.
+- [VERIFICAR] O rótulo Cine do curso de IA da Univesp no e-MEC não foi achado. O plano do curso diz que ele se ancora nas diretrizes de Computação, então a hipótese de ter sido enquadrado em Ciência da Computação não está 100% descartada. Prova definitiva: entrar no Sistema Enade (enade.inep.gov.br, login gov.br) e ver se existe inscrição. O `nav-josemardp` caiu na tela de senha do gov.br em 05/12; não foi digitada senha.
+- Se aparecer inscrição: preencher o Questionário do Ingressante no próprio Sistema Enade até 18/12/2026. Atrasado, o edital (item 6.2.4.2) ainda aceita até 01/08/2027. Irregularidade no Enade só trava colação de grau e diploma.
+- Live de 04/12 (19h): a gravação não aparece nas transmissões nem na busca "enade" do canal `@univesptv` em 05/12 (só lives de 2021 a 2024). Pode estar não listada. Não vale caçar: era para os 5 cursos.
+- E-mails do ChatGPT (02 e 04/12): marketing. Indicam conta ChatGPT criada com o e-mail institucional. Nada no repositório usa essa conta. A limpeza da caixa fica com a skill `sec-hotmail`.
+
+- [ ] Abrir enade.inep.gov.br com o gov.br e confirmar que não há inscrição como ingressante; se houver, preencher o questionário (prazo 2026-12-18)
+- [ ] Decidir se mantém a conta ChatGPT ligada ao e-mail da Univesp (descadastrar dos e-mails de marketing em Configurações > Notificações)
+
 ## Última sessão: 26 e 27/11/2026 (PC do trabalho), varredura ao vivo, robô de notas e limpeza
 
 **Próximo passo:** em 04/12, conferir no Portal do Aluno se as médias oficiais de COM170, INT100 e MMB002 saíram. Em 11/12 só olhar data de exame se alguma não tiver passado.
