@@ -5,6 +5,7 @@
 **Próximo passo:** reconferir o Portal do Aluno em 11/12 (médias de COM170, MMB002 e INT100). Renovar a matrícula de 08 a 12/01/2027.
 
 - **Renovação de matrícula 2027/1: confirmada em fonte oficial.** Manual do Aluno (apps.univesp.br/manual-do-aluno, "Oferta de disciplinas", 1º Semestre de 2027): "De 8 a 12 de janeiro", Portal do Aluno > Matrícula > Matrícula/Renovação, conferir as disciplinas e **confirmar**. O calendário acadêmico ainda não traz essa linha para 2027 (em 2026 a renovação do 1º semestre foi de 8 a 14/01). Tutorial atualizado sai antes do período. Divergência de disciplina: falar com o SAE durante o período.
+- **Portal do Aluno (07/12, reconferido ao vivo pelo robô):** igual a 05/12. COM170, MMB002 e INT100 ainda sem PROVA lançada; as outras 3 aprovadas.
 - **Portal do Aluno (05/12, 13h50):** matrícula Ativa, situação REGULAR. COM100, SOC100 e LET110 aprovados com média lançada. COM170, MMB002 e INT100 seguem "Cursando", com "Média: -" e a coluna PROVA vazia no boletim (o "(Em Recuperação)" é o alarme falso já conhecido). As médias **não saíram em 04/12** como os colegas disseram.
 - **Sistema de Provas (05/12):** as provas de 17/11 de COM170, MMB002 e INT100 estão corrigidas, com nota (valores fora do git). Falta só o Portal lançar.
 - **Recados do Portal:** 2 não lidos, ambos lembretes de prova de 04 e 05/11. Nada de matrícula.
