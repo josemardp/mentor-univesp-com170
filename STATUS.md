@@ -53,7 +53,7 @@ Grupos do WhatsApp (novidades desde 23/11):
 - Atividades complementares: segundo colegas, só se envia **um relatório por modalidade** (certificados juntos, no modelo oficial, Portal > Atividades Complementares). [VERIFICAR no regulamento antes de enviar qualquer certificado]
 - G4: só o quadro de datas pós-prova. Alunos, polo e Turma 2026: nada novo relevante.
 
-- [ ] Transferência de polo, só se quiser mudar (prazo 2026-11-27)
+- [x] Transferência de polo: prazo de 27/11 passou sem pedido (não era desejada)
 - [ ] Conferir médias oficiais de COM170, MMB002 e INT100 no Portal do Aluno; em 05/12 ainda sem média (prazo 2026-12-11)
 - [ ] Renovar matrícula 2027/1 no Portal > Matrícula > Matrícula/Renovação, de 08 a 12/01 (confirmado no Manual do Aluno em 05/12) (prazo 2027-01-12)
 - [ ] Atividades complementares: juntar todos os certificados (inclusive o do EDUCATHON) e ler o regulamento antes de enviar o relatório único
