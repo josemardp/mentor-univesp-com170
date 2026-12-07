@@ -2,10 +2,11 @@
 
 ## 05/12/2026 (tarde): matrícula 2027/1 e notas, conferido ao vivo
 
-**Próximo passo:** reconferir o Portal do Aluno em 11/12 (médias de COM170, MMB002 e INT100). Renovar a matrícula de 08 a 12/01/2027.
+**Próximo passo:** reconferir o Portal do Aluno em 08/12 (data do comunicado visto no Zap) e de novo em 11/12 (médias de COM170, MMB002 e INT100). Renovar a matrícula de 08 a 12/01/2027.
 
 - **Renovação de matrícula 2027/1: confirmada em fonte oficial.** Manual do Aluno (apps.univesp.br/manual-do-aluno, "Oferta de disciplinas", 1º Semestre de 2027): "De 8 a 12 de janeiro", Portal do Aluno > Matrícula > Matrícula/Renovação, conferir as disciplinas e **confirmar**. O calendário acadêmico ainda não traz essa linha para 2027 (em 2026 a renovação do 1º semestre foi de 8 a 14/01). Tutorial atualizado sai antes do período. Divergência de disciplina: falar com o SAE durante o período.
 - **Portal do Aluno (07/12, reconferido ao vivo pelo robô):** igual a 05/12. COM170, MMB002 e INT100 ainda sem PROVA lançada; as outras 3 aprovadas.
+- **Grupos do Zap (07/12, varredura de 30/11 a 07/12, todos os grupos e subgrupos):** ninguém recebeu a média ainda; colegas confirmam o mesmo quadro (nota do AVA sem a da prova, "recuperação" falsa, COM170 todo "--"). Um colega disse que os recursos de prova estão "em análise até 07/12" e que as médias só devem sair depois disso. Um comunicado de **Pedagogia** (07/12) diz "lançamento das notas 08/12, exames 14 a 17/12" [VERIFICAR se vale para o BIA]. Polo postou print do calendário 2027 (fevereiro: aulas 01/02, carnaval 08 a 10/02). Enade: IA fora da lista, já sabido. Aproveitamento de estudos: período citado 12/04 a 16/05 [VERIFICAR no calendário]. Colega divulgou no grupo dos alunos um "agente de IA" (Muse) com código de indicação que pede para logar no sistema da Univesp: não usar, é entregar a senha a terceiro. Subgrupos Carreiras, Estudos e Dúvidas, IA/Programação, Turma 2026 e BIA sem mensagem na semana.
 - **Portal do Aluno (05/12, 13h50):** matrícula Ativa, situação REGULAR. COM100, SOC100 e LET110 aprovados com média lançada. COM170, MMB002 e INT100 seguem "Cursando", com "Média: -" e a coluna PROVA vazia no boletim (o "(Em Recuperação)" é o alarme falso já conhecido). As médias **não saíram em 04/12** como os colegas disseram.
 - **Sistema de Provas (05/12):** as provas de 17/11 de COM170, MMB002 e INT100 estão corrigidas, com nota (valores fora do git). Falta só o Portal lançar.
 - **Recados do Portal:** 2 não lidos, ambos lembretes de prova de 04 e 05/11. Nada de matrícula.
