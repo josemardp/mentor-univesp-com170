@@ -1,5 +1,13 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
+## 09/12/2026: médias do 4º bimestre lançadas, 6 de 6 aprovadas
+
+**Próximo passo:** nenhum exame. Renovar a matrícula 2027/1 de 08 a 12/01/2027. Aulas voltam em 01/02/2027.
+
+- **Portal do Aluno (09/12, lido ao vivo pelo robô, `avisar_notas.py --simular`):** COM170, MMB002 e INT100 com PROVA e média lançadas e situação Aprovado. Com COM100, SOC100 e LET110, as 6 disciplinas do 4º bimestre estão aprovadas. Valores fora do git.
+- **COM170:** a coluna Atividade AVA segue "--" e a média ficou só com o peso da prova. Passou mesmo assim. Colegas relataram o mesmo "--" no Zap. Se quiser a parte do AVA computada, o caminho é perguntar ao facilitador ou abrir requerimento na Secretaria On-line; não muda a aprovação.
+- O e-mail de aviso do robô não foi disparado nesta leitura (`--simular`); a rodada agendada manda normalmente.
+
 ## 05/12/2026 (tarde): matrícula 2027/1 e notas, conferido ao vivo
 
 **Próximo passo:** reconferir o Portal do Aluno em 08/12 (data do comunicado visto no Zap) e de novo em 11/12 (médias de COM170, MMB002 e INT100). Renovar a matrícula de 08 a 12/01/2027.
@@ -54,7 +62,7 @@ Grupos do WhatsApp (novidades desde 23/11):
 - G4: só o quadro de datas pós-prova. Alunos, polo e Turma 2026: nada novo relevante.
 
 - [x] Transferência de polo: prazo de 27/11 passou sem pedido (não era desejada)
-- [ ] Conferir médias oficiais de COM170, MMB002 e INT100 no Portal do Aluno; em 05/12 ainda sem média (prazo 2026-12-11)
+- [x] Conferir médias oficiais de COM170, MMB002 e INT100 no Portal do Aluno: lançadas e aprovadas em 09/12
 - [ ] Renovar matrícula 2027/1 no Portal > Matrícula > Matrícula/Renovação, de 08 a 12/01 (confirmado no Manual do Aluno em 05/12) (prazo 2027-01-12)
 - [ ] Atividades complementares: juntar todos os certificados (inclusive o do EDUCATHON) e ler o regulamento antes de enviar o relatório único
 
