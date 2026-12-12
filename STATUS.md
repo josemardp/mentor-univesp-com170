@@ -1,5 +1,14 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
+## 12/12/2026: período encerrado, todas aprovadas
+
+**Próximo passo:** renovar a matrícula 2027/1 de 08 a 12/01/2027 (Portal do Aluno > Matrícula > Matrícula/Renovação). Aulas do 1º bimestre de 2027 começam em 01/02/2027.
+
+- **Notas finais:** COM100, COM170, INT100, LET110, MMB002 e SOC100 com situação Aprovado. **Nenhum exame** (o período de 14 a 17/12 não se aplica a nenhuma delas). Nenhuma pendência de prova ou exame aberta.
+- **Conferência:** Portal do Aluno (Minhas Notas, 2026/2) aberto e conferido em 12/12 pelo assistente Coral; AVA, Prova, Média e situação das 6 disciplinas batem com `privado/estudo/notas_vistas.json` (valores fora do git).
+- **COM170:** resolvida a observação de 09/12. A coluna Atividade AVA agora tem nota e a média a considera; não precisa de requerimento.
+- O calendário acadêmico leva o período letivo 2026/2 até 19/12, sem obrigação de prova para ele.
+
 ## 09/12/2026: médias do 4º bimestre lançadas, 6 de 6 aprovadas
 
 **Próximo passo:** nenhum exame. Renovar a matrícula 2027/1 de 08 a 12/01/2027. Aulas voltam em 01/02/2027.
