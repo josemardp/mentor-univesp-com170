@@ -22,7 +22,7 @@ ele reloga no MESMO navegador, sem reiniciar o agente.
 Uso:
     python automacao/ava_vivo.py            sobe e loga (idempotente)
     python automacao/ava_vivo.py --status   so diz como esta, nao mexe
-    python automacao/ava_vivo.py --parar    encerra o navegador
+    python automacao/ava_vivo.py --parar    encerra o navegador (rode ao terminar)
 
 A senha nunca e impressa. As mensagens daqui dizem o que houve sem vazar
 credencial, mesma regra de sessao.py.
@@ -187,6 +187,12 @@ def main():
             return 1
     else:
         print("  navegador ja estava de pe")
+
+    # Marca de uso: o zelador do skills-pessoais fecha este Chrome apos 30 min parado (26/12/2026).
+    try:
+        (PERFIL / "ultimo-uso").write_text("", encoding="utf-8")
+    except OSError:
+        pass
 
     ok, como = garantir_login()
     if not ok:

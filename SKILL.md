@@ -45,7 +45,7 @@ horária. O guia diário compara as duas listas sozinho, na aba "Secretaria".
 ```
 python automacao/ava_vivo.py            # sobe o Chrome headless e loga (idempotente)
 python automacao/ava_vivo.py --status   # só relata
-python automacao/ava_vivo.py --parar    # encerra
+python automacao/ava_vivo.py --parar    # encerra: rode ao terminar. Esquecido, fecha após 30 min parado
 ```
 
 O script lê `AVA_USUARIO` e `AVA_SENHA` do ambiente de usuário do Windows (gravadas por

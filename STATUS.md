@@ -1,5 +1,10 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
+## 26/12/2026: navegador do AVA fecha quando fica parado
+
+- O Chrome do AVA (9222) ficava aberto até desligar o PC. Agora o zelador do `skills-pessoais` fecha após 30 min sem uso, e `ava_vivo.py` marca cada uso. Na volta ele loga sozinho.
+- [ ] Conferir no primeiro uso do AVA que ele reabre e entra normalmente
+
 ## 12/12/2026: período encerrado, todas aprovadas
 
 **Próximo passo:** renovar a matrícula 2027/1 de 08 a 12/01/2027 (Portal do Aluno > Matrícula > Matrícula/Renovação). Aulas do 1º bimestre de 2027 começam em 01/02/2027.
