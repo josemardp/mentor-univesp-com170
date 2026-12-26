@@ -1,5 +1,11 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
+## 26/12/2026: tarefas do Agendador pausadas até a volta das aulas
+
+- Pedido do Josemar (D-045 da Gestão PJP). No PC do trabalho as 4 tarefas "Univesp" estão desativadas, com cópia em `D:\projetos-quarentena\2026-12-26-rotinas-enxugadas\`. No de casa, falta desativar.
+- Não rodar `automacao/configurar_local.ps1` antes de 01/02/2027: ele registra as tarefas de novo.
+- [ ] Religar as tarefas em um PC só e consertar o navegador do guia: no trabalho ele falhava desde 18/12 por falta do Chromium do Playwright (`python -m playwright install chromium`) (prazo 2027-02-01)
+
 ## 26/12/2026: navegador do AVA fecha quando fica parado
 
 - O Chrome do AVA (9222) ficava aberto até desligar o PC. Agora o zelador do `skills-pessoais` fecha após 30 min sem uso, e `ava_vivo.py` marca cada uso. Na volta ele loga sozinho.
