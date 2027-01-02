@@ -164,10 +164,10 @@ EOF
 
 `docs/` está no `.gitignore`: o painel gerado fica na sua máquina e não volta para o repositório.
 
-### Uso manual
+### Uso manual no computador
 
 **As quatro tarefas do Windows estão em pausa, sem data de reativação.**
-Não há execução agendada no GitHub. Não há aviso automático de novos prazos.
+Não há execução agendada no GitHub deste repositório público. O guia diário por e-mail roda em um repositório privado separado nos períodos letivos de 2027. A agenda privada não atualiza o painel local.
 O atalho da Área de Trabalho abre a última versão local. Confira a data no painel.
 
 ```powershell
@@ -191,7 +191,7 @@ atalhos e desativa as tarefas antigas deste projeto, sem excluir ou criar tarefa
 iniciar o navegador. Os modos manuais do script continuam disponíveis e podem
 enviar avisos quando o e-mail estiver configurado.
 
-### O que cada tarefa fazia
+### O que cada tarefa do Windows fazia
 
 | Horário anterior | Função | Acesso ao AVA |
 |---|---|---|

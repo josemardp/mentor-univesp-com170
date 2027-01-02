@@ -1,8 +1,23 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
-## 02/01/2027 | Modo manual por tempo indeterminado
+## 02/01/2027 | Guia diário migrado para o GitHub privado
 
-**Decisão atual.** Avaliar um repositório privado no GitHub antes de religar qualquer rotina. A volta às aulas não encerra a pausa. O repositório público continua como vitrine e o Pages permanece desligado. Não há coleta agendada no GitHub nem aviso automático de prazos neste PC.
+**Estado atual.** Migração aprovada e implantada. O repositório público continua sem agendamento e sem Pages. O guia diário roda no repositório privado do Mentor, na conta principal, em Actions > Guia privado. Os dois repositórios têm versões independentes do coletor. A rotina privada usa como base a revisão pública 6306782. Consulte o README privado antes de atualizar a cópia.
+
+- Um início previsto às 07h37 de Brasília por dia, de 01/02 a 04/06 e de 26/07 a 26/11 de 2027. Inclui fins de semana. Comparação dos 365 dias contra o [calendário da Univesp](https://apps.univesp.br/manual-do-aluno/calendario-academico/2027/) confirmou 248 datas sem duplicação. Exames após esses períodos ficam fora da agenda.
+- O resumo vai ao Gmail do titular. No recesso, a consulta manual confere a estrutura das disciplinas e o calendário. O piloto em nuvem confirmou acesso às seis disciplinas, nenhum evento retornado e um único resumo entregue. A coleta do envio levou 42 segundos. O tempo do guia completo em período letivo ainda precisa ser medido.
+- Sem histórico de dados acadêmicos na nuvem. O guia reconstrói a lista a cada consulta. Indica leitura parcial, avisa sobre falhas e verifica se a execução da véspera foi confirmada. Se o próprio GitHub não disparar, o aviso só pode ocorrer na próxima execução. A API não liberou a consulta ao saldo da franquia compartilhada. Não houve mudança de plano.
+- O configurador do Windows mantém o modo manual e não recria tarefas. Neste PC, as quatro foram verificadas como desativadas. O atalho abre o último painel gerado localmente. Para preparar material de prova, primeiro atualizar o guia local. As apostilas e os gabaritos continuam no Drive. Ver [uso manual no computador](README.md#uso-manual-no-computador).
+
+### Pendências
+
+- [ ] Verificar o primeiro resumo do período letivo, a cobertura das fontes e a duração da coleta completa (prazo 2027-02-01)
+- [ ] Confirmar o estado do Agendador no outro computador após a sincronização e conferir a franquia de uso quando houver acesso ao faturamento.
+- [ ] Revisar a agenda antes dos exames fora do período letivo e atualizar as datas para 2028. O filtro atual não consulta o AVA em 2028.
+
+## 02/01/2027 | Estudo anterior à aprovação da migração
+
+**Decisão inicial, superada pela implantação acima.** Avaliar um repositório privado no GitHub antes de religar qualquer rotina. A volta às aulas não encerra a pausa. O repositório público continua como vitrine e o Pages permanece desligado. Não há coleta agendada no GitHub nem aviso automático de prazos neste PC.
 
 ### Verificação e mudanças
 
@@ -10,7 +25,7 @@
 - Entre 12 e 17/12, das 12 execuções do guia com código de sucesso, 11 tiveram leitura parcial e uma teve sessão expirada. De 18 a 26/12 as 19 tentativas falharam por falta do navegador esperado. O vigia não conseguiu enviar os oito avisos por e-mail. Fonte local do diagnóstico em `tmp/log/rodar_diario.log`. O último retrato é de 17/12 e não vale para conferir prazos novos.
 - O gerador agora devolve o erro mesmo quando consegue montar o HTML. Se faltar o Chromium do Playwright, usa o Chrome em perfil temporário. Os utilitários antigos de credenciais e sessão do Outlook agora encerram sem pedir ou enviar dados.
 - As 14 suítes passaram sem acesso ao AVA real. Foram testados o login fictício, a montagem dos PDFs e a pausa em quatro modos. O teste de paginação acompanha a decisão anterior de evitar páginas quase vazias. Nenhuma alteração visual.
-- Ver também [uso manual e função dos horários antigos](README.md#uso-manual).
+- Ver também [uso manual e função dos horários antigos](README.md#uso-manual-no-computador).
 
 ### Estudo de migração, ainda sem implantação
 
@@ -22,11 +37,9 @@
 4. Testar falhas de login, leitura parcial, e-mail indisponível e ausência de execução. O [agendamento do GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) pode atrasar ou perder disparos. Nenhuma execução deve anunciar "tudo em dia" com dados velhos. Um aviso de erro do próprio guia não detecta uma execução que nem começou.
 5. Referência de consumo para 30 dias, com uma execução por dia. As 11 leituras parciais locais tiveram mediana de 13 min e 16 s. Arredondar para 14 min dá 420 min, equivalentes a US$ 2,52 de uso de Linux padrão pela [tabela do GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions). A franquia é compartilhada. O tempo na nuvem, a instalação e novas tentativas ainda precisam de medição. Não houve contratação.
 
-### Pendências
+### Pendências do estudo
 
-- [ ] Conferir a pausa no outro PC após ele receber esta versão.
-- [ ] Antes de qualquer reativação, decidir sobre o piloto privado, o canal de entrega e o tratamento das credenciais antigas. Conferir a franquia disponível e medir o custo real do piloto.
-- [ ] Antes de voltar a usar o guia, validar o login real e a qualidade da coleta no novo período letivo.
+- [x] Implantar o piloto privado e conferir o envio do resumo no Gmail. Os pontos que dependem de outra máquina, do faturamento e das aulas estão na lista atual acima.
 
 ## 26/12/2026: pausa inicial das tarefas (substituída em 02/01/2027)
 
@@ -179,7 +192,7 @@ Regra do Josemar: quando ele pedir os grupos do Zap da Univesp, ver **sempre os 
 - [x] Senha de app "mentor-univesp" criada pelo Josemar e gravada em `NOTAS_SMTP_PASS` (lida da área de transferência sem exibir; área limpa). Dois e-mails de teste chegaram em josemardp@gmail.com.
 - **Filtro do Gmail:** assunto com "Univesp" cai em `Pessoal/UNIVESP`, fora da caixa de entrada (43 não lidos lá). O assunto do aviso foi trocado para "Saíram notas no Portal do Aluno (...)", que chegou na caixa de entrada no teste.
 - [ ] Opcional: apagar a senha de app antiga "Guia Univesp" (de 25/07, último uso 11/09, provavelmente do robô antigo do GitHub)
-- [ ] Decidir se quer também o e-mail do guia diário (bastaria gravar a mesma senha em `SMTP_PASS`)
+- [x] Guia diário por e-mail aprovado e ativado no repositório privado em 02/01/2027. O Windows permanece em modo manual.
 
 ## Painel "Rota até a prova" conferido contra o AVA (12/11/2026, noite, PC do trabalho)
 
