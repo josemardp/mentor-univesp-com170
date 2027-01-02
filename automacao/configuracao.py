@@ -15,6 +15,23 @@ BR_TZ = timezone(timedelta(hours=-3))
 AVA = "https://ava.univesp.br"
 
 
+def abrir_navegador(pw):
+    """Usa o Chrome instalado se faltar o binário do Playwright.
+
+    O perfil é temporário nos dois casos. Outros erros de abertura devem
+    aparecer como falha, sem uma segunda tentativa com outro navegador.
+    """
+    from playwright.sync_api import Error
+
+    try:
+        return pw.chromium.launch(headless=True)
+    except Error as erro:
+        if "Executable doesn't exist" not in str(erro):
+            raise
+        print("Chromium do Playwright ausente. Usando o Chrome em perfil temporário.")
+        return pw.chromium.launch(channel="chrome", headless=True)
+
+
 def cronograma_padrao(hoje=None):
     """Reserva usada só quando a disciplina não publica o link do cronograma.
 

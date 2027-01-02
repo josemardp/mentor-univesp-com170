@@ -112,7 +112,7 @@ O repositório conta com **14 suítes de testes automatizados**, responsáveis p
 
 ### Pré-requisitos
 - Python 3.10 ou superior.
-- Navegadores do Playwright instalados.
+- Chromium do Playwright ou Chrome instalado. Se o executável do Chromium estiver ausente, o guia e a revisão usam o Chrome em um perfil temporário.
 
 ### Instalação
 ```bash
@@ -141,7 +141,7 @@ No Git Bash ou Linux:
 for t in testes/test_*.py; do python "$t" >/dev/null 2>&1 && echo "OK $t" || echo "FALHOU $t"; done
 ```
 
-Última execução completa: **14 de 14 suítes passaram**, em 27/10/2026, Python 3.14, Windows 11.
+As **14 suítes passaram** em 02/01/2027 com Python 3.14 no Windows.
 
 ### Reproduzir a imagem da demonstração
 O painel mostrado acima sai da fixture do *golden test*, sem tocar em nenhum sistema:
@@ -164,38 +164,49 @@ EOF
 
 `docs/` está no `.gitignore`: o painel gerado fica na sua máquina e não volta para o repositório.
 
-### Gerar o Briefing Localmente
-```bash
-# Execução local da coleta e montagem do briefing:
-python automacao/gerar_guia.py
-```
+### Uso manual
 
-Não há execução agendada no GitHub: o painel e os dados são gerados na máquina do aluno (`python automacao/gerar_guia.py`) e nunca são publicados em repositório ou páginas públicas.
-
-### Agendamento local (Agendador de Tarefas do Windows)
-
-Desligar o Pages tirou o painel do ar e, junto, tirou o agendamento: o robô
-passou a rodar só quando alguém digitava o comando. Um guia de prazos que
-depende de lembrança não serve, então o agendamento voltou na própria máquina.
+**As quatro tarefas do Windows estão em pausa, sem data de reativação.**
+Não há execução agendada no GitHub. Não há aviso automático de novos prazos.
+O atalho da Área de Trabalho abre a última versão local. Confira a data no painel.
 
 ```powershell
-# rodada da manhã: lê o AVA, gera o painel, manda o resumo
-powershell -ExecutionPolicy Bypass -File automacao\rodar_diario.ps1
+# Atualizar o guia sem enviar e-mail
+python automacao\gerar_guia.py
 
-# rodada do meio do dia: só fala se apareceu prazo novo e perto
-powershell -ExecutionPolicy Bypass -File automacao\rodar_diario.ps1 -Modo alerta
+# Abrir o painel local já gerado
+powershell -ExecutionPolicy Bypass -File automacao\abrir_painel.ps1
 
-# à noite: não lê o AVA, só confere se o painel ainda é de hoje
-powershell -ExecutionPolicy Bypass -File automacao\rodar_diario.ps1 -Modo vigia
-
-# segunda-feira: monta a revisão de prova da semana que terminou
-powershell -ExecutionPolicy Bypass -File automacao\rodar_diario.ps1 -Modo revisao
+# Depois de atualizar o guia, preparar as revisões pendentes no PC responsável
+python automacao\revisao_semanal.py
 ```
 
-**Revisão semanal** (`automacao/revisao_semanal.py`, tarefa `Univesp - revisao
-semanal`, 10:00 diariamente com guarda semanal). A primeira rodada útil é a de
-segunda-feira; os disparos posteriores só recuperam uma segunda perdida ou fontes
-que falharam, e saem quietos quando a semana já está em dia. Para cada semana
+O gerador retorna 0 para leitura normal, 2 para leitura parcial ou incompleta e
+3 para sessão expirada. O painel pode abrir com dados anteriores mesmo com erro.
+A opção `--render-only` apenas refaz o HTML com dados locais.
+
+O atualizador de projetos chama `automacao/configurar_local.ps1`. Ele mantém os
+atalhos e desativa as tarefas antigas deste projeto, sem excluir ou criar tarefas.
+`rodar_diario.ps1` ignora chamadas com `-Agendada` antes de abrir arquivos ou
+iniciar o navegador. Os modos manuais do script continuam disponíveis e podem
+enviar avisos quando o e-mail estiver configurado.
+
+### O que cada tarefa fazia
+
+| Horário anterior | Função | Acesso ao AVA |
+|---|---|---|
+| 07h30 | Gerava o painel e tentava enviar o resumo do dia. | Sim |
+| 10h | Preparava a revisão semanal. Voltava a tentar quando havia pendências. | Só quando havia material a buscar |
+| 13h | Procurava prazos novos para as próximas 48 horas. Pulava a coleta se o painel tinha menos de 90 minutos. | Em geral, sim |
+| 20h | Conferia se o painel tinha mais de 16 horas e tentava avisar em caso de falha. | Não |
+
+O diário, a revisão e o alerta também podiam iniciar ao entrar no Windows ou
+desbloquear a tela para recuperar rodadas perdidas. A trava `tmp/log/rodada.lock`
+continua evitando que dois comandos manuais simultâneos disputem a sessão.
+
+### Revisão e apostila
+
+**Revisão semanal** (`automacao/revisao_semanal.py`). Para cada semana
 encerrada, lê no AVA as páginas, os
 slides em PDF, o trecho indicado do texto-base (pelo leitor que o próprio AVA
 abre), a legenda das videoaulas
@@ -207,11 +218,8 @@ pasta da semana) para escrever a `REVISAO.md` a partir dessas fontes; resposta
 de questão só vale se vier do gabarito. Tudo vai
 para `privado/estudo/<bimestre>/`, fora do git, porque é conteúdo do curso e
 gabarito. Questionário ainda não feito fica pendente e a semana é remontada
-quando ele entra. Além da segunda 10:00, a tarefa dispara no logon e no
-desbloqueio da tela: em 22/09/2026 o notebook passou a manhã suspenso e o
-Windows **não** recuperou as rodadas perdidas, apesar do `StartWhenAvailable`.
-Uma marca em `tmp/log/revisao_feita.txt` faz os gatilhos extras saírem quietos
-quando a semana já foi feita.
+quando ele entra. A revisão depende do guia atualizado no dia, do Drive
+montado e das ferramentas instaladas no computador responsável.
 
 **Apostila de prova** (`automacao/apostila.py`). Depois da `REVISAO.md`, o Claude
 destila a semana numa ficha curta de formato fixo (`apostila.json`: ideia central,
@@ -226,62 +234,6 @@ por semana, sem questões) e o caderno `TREINO_<COD>.pdf` (as questões reais do
 questionário do AVA, com o gabarito do próprio AVA, e depois as inéditas;
 gabarito no fim). O PDF é o que abre no celular pelo Google Drive.
 `python automacao/apostila.py --bimestre 2026-4bim` remonta à mão.
-
-Três tarefas registradas no Agendador, executadas como o usuário logado:
-`Univesp - guia diario` (07:30), `Univesp - guia alerta` (13:00) e
-`Univesp - vigia` (20:00). Todas têm `StartWhenAvailable`, então o PC desligado
-na hora marcada apenas atrasa a rodada, não a cancela.
-
-Isso não vale para notebook **suspenso**: em 22/09/2026 ele passou de 22:00 a
-15:17 em suspensão moderna e as rodadas das 07:30 e 13:00 simplesmente não
-aconteceram. Por isso diário, alerta e revisão também disparam **no logon e no
-desbloqueio da tela**. As tarefas chamam o script com `-Agendada`, que liga uma
-guarda: antes do horário marcado não faz nada, rodada já feita no dia (na semana,
-para a revisão) sai sem escrever no log, e tentativa recente não se repete
-(marcas em `tmp/log/<modo>_feita.txt` e `<modo>_tentativa.txt`). Rodada digitada
-à mão não passa `-Agendada` e roda sempre. O vigia fica só no horário das 20:00.
-
-Esse atraso tem um efeito colateral que custou uma rodada em 19/09/2026: num PC
-que fica desligado às 07:30 **e** às 13:00, as duas rodadas atrasadas disparam
-no mesmo segundo quando ele liga. Duas leituras simultâneas do AVA derrubam
-uma à outra, porque o `MoodleSession` é sessão única. Por isso existe a trava
-`tmp/log/rodada.lock`: **uma coleta por vez na máquina**. Quem chega e encontra
-a trava tomada sai com código 0 e registra isso no log — não é falha, é
-trabalho já em andamento. O `-Modo vigia` também respeita a trava, senão
-acusaria painel congelado enquanto o retrato novo ainda está sendo escrito. E a
-rodada `alerta` nem relê o AVA se o painel tem menos de 1,5h.
-
-Num notebook há uma pegadinha que custou caro: `New-ScheduledTaskSettingsSet`
-liga `DisallowStartIfOnBatteries` e `StopIfGoingOnBatteries` por padrão. Com
-isso, **fora da tomada a tarefa não roda** — fica em `Queued`, sem erro e sem
-registro de falha — e a rodada em andamento morre se o notebook for
-desplugado. As tarefas são registradas com `-AllowStartIfOnBatteries
--DontStopIfGoingOnBatteries`.
-
-Quem registra e confere as tarefas é `automacao\configurar_local.ps1`, chamado
-pelo "Atualizar todos os projetos". Ele compara a tarefa **por dentro**
-(programa, argumentos, limite de tempo, `StartWhenAvailable`, as duas regras de
-bateria e o horário) e refaz a que estiver fora do combinado, dizendo o que
-estava errado. Conferir só pelo nome era o que fazia ele reportar "já estão em
-dia" para tarefa existente com qualquer configuração velha. As duas coletas têm
-limite de 60 minutos; o vigia, de 5.
-
-As tarefas não chamam o `powershell.exe` direto: chamam
-`conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...`.
-No Windows 11 com o Windows Terminal como console padrão, `-WindowStyle Hidden`
-é ignorado e cada rodada abria uma aba do Terminal na frente do que estivesse
-na tela. O `conhost` sem janela resolve isso sem mexer no console padrão da
-máquina.
-
-O aviso sai por dois canais. E-mail, quando as variáveis `SMTP_HOST`,
-`SMTP_USER`, `SMTP_PASS`, `SMTP_PORT` e `EMAIL_PARA` estão no ambiente do
-usuário; e notificação do Windows, sempre que houver item para hoje ou amanhã.
-O segundo existe porque agendador que roda em silêncio não resolve o problema
-que ele foi criado para resolver.
-
-Quem confere se as rodadas continuam acontecendo é o `vigia.py`, que lê o
-carimbo do `docs/data.json` local (não mais um site público) e reclama quando
-ele passa de 16 horas.
 
 ---
 

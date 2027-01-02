@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Revisão semanal: toda segunda, junta o material da semana que terminou e
+"""Revisão semanal: sob demanda, junta o material da semana que terminou e
 monta o corpo de revisão, para a prova não virar maratona na véspera.
 
 Por que existe: o guia da prova de 22/09/2026 foi montado na última hora e
 cobriu 6 de 19 questões. A Regra de revisão (CLAUDE.md) diz o que faltou:
 fonte inteira e questionários primeiro. Este script cumpre a regra uma semana
-de cada vez, sozinho, pela tarefa "Univesp - revisao semanal" do Agendador.
+de cada vez, sob demanda.
 
 O que faz, por disciplina de cronograma semanal:
   1. acha as semanas já encerradas (início + 7 dias <= hoje) que ainda não
@@ -17,8 +17,8 @@ O que faz, por disciplina de cronograma semanal:
   3. chama o Claude sem janela, preso à pasta da semana, para escrever a
      REVISAO.md; refaz o CORPO_REVISAO.md da disciplina juntando as semanas.
 
-Questionário ainda não feito fica "pendente" e é tentado de novo na segunda
-seguinte; quando entra, a revisão da semana é remontada. Semana só fecha
+Questionário ainda não feito fica "pendente" e é tentado de novo na execução
+seguinte, quando entra, a revisão da semana é remontada. Semana só fecha
 quando não sobra pendência.
 
 Tudo vai para privado/ (Drive), nunca para o git: é conteúdo do AVA e
@@ -52,7 +52,7 @@ PRIVADO = RAIZ / "privado"
 DATA = RAIZ / "docs" / "data.json"
 LOG_DIR = RAIZ / "tmp" / "log"
 RESUMO = LOG_DIR / "revisao_resumo.txt"
-# Marca lida pelo rodar_diario.ps1: com ela, a revisão roda todo dia.
+# Registra pendências para consulta. Não inicia outra revisão.
 DIARIA = LOG_DIR / "revisao_diaria.txt"
 PROMPT = Path(__file__).resolve().parent / "revisao_semanal_prompt.md"
 PROMPT_FICHA = Path(__file__).resolve().parent / "apostila_prompt.md"
@@ -421,7 +421,7 @@ def esperando_questionario(manifests, hoje):
 def marcar_diaria(manifests, hoje):
     """Liga a rodada diária enquanto há questionário esperando.
 
-    26/10/2026: a guarda do rodar_diario.ps1 roda a revisão uma vez por
+    26/10/2026: a antiga guarda do rodar_diario.ps1 rodava a revisão uma vez por
     semana. O questionário da S4 fecha por volta de 04/11 e só então o AVA
     mostra a resposta oficial; a rodada seguinte seria em 09/11, primeiro dia
     de prova. Com esta marca a guarda passa a diária, e volta a semanal sozinha
@@ -1127,7 +1127,7 @@ def chamar_claude(pasta, instrucoes, nome_alvo, tentativas=2):
         # Limite de uso do plano ("You've hit your session limit · resets
         # 5pm", 23/09/2026) não volta em minutos: era ele por trás das falhas
         # "intermitentes" dos lotes. Para a rodada inteira de chamar o Claude;
-        # a guarda do rodar_diario.ps1 repete em 3 h.
+        # as pendências ficam para a próxima execução.
         if not ok and "limit" in msg.lower():
             LIMITE_ATINGIDO = True
             return False, "limite de uso do plano do Claude atingido: " + msg.split(": ", 1)[-1][:120]
@@ -1205,11 +1205,8 @@ def main():
         return 3
     dados = json.loads(DATA.read_text(encoding="utf-8"))
     if not args.hoje and not retrato_em_dia(dados, hoje):
-        # 23/09/2026: no logon após suspensão, a revisão pode ganhar a trava
-        # antes da rodada diária e ler uma lista de semanas desatualizada.
-        # O código próprio faz o rodar_diario.ps1 esperar em silêncio, sem
-        # marcar a semana como feita e sem avisar "problema".
-        print("docs/data.json ainda não foi atualizado hoje; aguardo a rodada diária")
+        # Evita ler uma lista de semanas desatualizada.
+        print("atualize o guia de hoje antes de iniciar a revisão")
         return AGUARDA_RETRATO
 
     alvos, todos = [], {}
@@ -1239,10 +1236,11 @@ def main():
             marcar_diaria(todos.values(), hoje)
         return 0
 
+    from configuracao import abrir_navegador
     from playwright.sync_api import sync_playwright
     import sessao
     with sync_playwright() as pw:
-        navegador = pw.chromium.launch(headless=True)
+        navegador = abrir_navegador(pw)
         contexto = sessao.novo_contexto(navegador)
         page = contexto.new_page()
         ok, como = sessao.garantir(page)
@@ -1325,8 +1323,7 @@ def main():
     if not manual:
         todos.update({pasta: manifest for _, _, _, pasta, manifest in resumo})
         marcar_diaria(todos.values(), hoje)
-    # 23/09/2026: a guarda semanal só repete em 3 h se o processo falhar.
-    # Fonte com falha não pode marcar a revisão como feita por sete dias.
+    # Fonte com falha precisa aparecer no resultado do comando.
     return 1 if any("NÃO montada" in l or "falha(s)" in l for l in linhas) else 0
 
 

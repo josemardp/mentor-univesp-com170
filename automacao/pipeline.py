@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 import sessao
 from configuracao import (
     BR_TZ,
+    abrir_navegador,
     cronograma_padrao,
     MAX_DISCUSSOES_POR_RUN,
     MAX_ENTREGAS_CONFERIDAS,
@@ -266,7 +267,7 @@ def executar_coleta(estado, anterior=None):
     status_fontes = {}
 
     with sync_playwright() as playwright:
-        navegador = playwright.chromium.launch(headless=True)
+        navegador = abrir_navegador(playwright)
         contexto = sessao.novo_contexto(navegador)
         page = contexto.new_page()
         autenticado, como = sessao.garantir(page)

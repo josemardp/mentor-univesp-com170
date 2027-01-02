@@ -1,3 +1,4 @@
 @echo off
-cd /d "%~dp0.."
-python automacao\salvar_credenciais.py
+python "%~dp0salvar_credenciais.py"
+pause
+exit /b 1

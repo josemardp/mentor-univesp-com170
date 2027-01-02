@@ -288,7 +288,7 @@ def montar_texto(data):
     if data.get("status") == "session_expired":
         linhas += [
             "ATENCAO: a sessao do AVA expirou, os dados abaixo sao do ultimo retrato valido.",
-            "Renove com 2 cliques em automacao/salvar_credenciais.bat.", "",
+            "Confira as credenciais do AVA no ambiente local.", "",
         ]
     elif data.get("status") == "coleta_incompleta":
         linhas += ["ATENCAO: entrei no AVA mas a leitura veio incompleta, entao o que",
@@ -496,15 +496,14 @@ def montar_falha(passo, run_url, idade_txt):
         f"Onde parou: {passo or 'não identificado'}.",
     ]
     if idade_txt:
-        linhas.append(f"O site continua no ar, mas com o retrato de {idade_txt}.")
+        linhas.append(f"O último retrato disponível é de {idade_txt}.")
     linhas += [
         "",
         "O que fazer:",
-        "1. Abrir o log da rodada e ver o passo vermelho:",
-        f"   {run_url or 'https://github.com/esdraaline/mentor-univesp-com170/actions'}",
-        "2. Se disser que a sessão do AVA expirou, rodar "
-        "automacao/salvar_credenciais.bat.",
-        "3. Se o site estiver velho demais, conferir prazo direto no AVA.",
+        "1. Confira o registro da execução.",
+        f"   {run_url or 'tmp/log/rodar_diario.log'}",
+        "2. Se a sessão expirou, confira as credenciais do AVA no ambiente local.",
+        "3. Confira os prazos diretamente no AVA.",
         "",
         SITE,
     ]

@@ -11,13 +11,14 @@ entra, detecta senha errada e detecta falta de credencial.
 import os
 import sys
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 from urllib.request import urlopen
 
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "automacao"))
 import sessao as S
+from configuracao import abrir_navegador
 from playwright.sync_api import sync_playwright
 
 USUARIO_OK, SENHA_OK = "aluno123", "senha-de-mentira"
@@ -144,13 +145,14 @@ def cenario(navegador, usuario, senha, rotulo):
         os.environ["AVA_SENHA"] = senha
     ctx = navegador.new_context()
     page = ctx.new_page()
-    resultado = S.garantir(page)
+    # O servidor local responde de forma determinística. Evita 20 s por recusa.
+    resultado = S.garantir(page, tentativas=1)
     ctx.close()
     print(f"  [{rotulo}] -> {resultado}")
     return resultado
 
 
-servidor = HTTPServer(("127.0.0.1", PORTA), Fake)
+servidor = ThreadingHTTPServer(("127.0.0.1", PORTA), Fake)
 BASE = f"http://127.0.0.1:{servidor.server_address[1]}"
 threading.Thread(target=servidor.serve_forever, daemon=True).start()
 
@@ -169,7 +171,7 @@ S.STATE_PATH = S.STATE_PATH.parent / "nao_existe_state.json"
 
 print("\n== Login de UMA etapa (Moodle padrao) ==")
 with sync_playwright() as p:
-    nav = p.chromium.launch()
+    nav = abrir_navegador(p)
 
     okk, como = cenario(nav, USUARIO_OK, SENHA_OK, "credencial certa")
     ok(okk and como == "login", "com credencial certa, loga sozinho")
@@ -182,7 +184,7 @@ with sync_playwright() as p:
 
     okk, motivo = cenario(nav, None, None, "sem credencial")
     ok(not okk, "sem credencial, nao entra")
-    ok("salvar_credenciais" in motivo, "sem credencial, ensina como resolver")
+    ok("ambiente local" in motivo, "sem credencial, ensina como resolver")
 
     # É o fluxo real da Univesp: e-mail numa tela, senha na seguinte, com a
     # senha escondida na primeira. Foi exatamente aqui que o robô falhou.

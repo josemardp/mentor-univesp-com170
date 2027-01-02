@@ -1,49 +1,30 @@
 <#
-Rodada diaria do guia, na maquina do aluno.
+Uso manual. Os disparos antigos do Windows levam -Agendada e saem
+antes de abrir arquivos, acessar o AVA ou enviar qualquer aviso.
 
-Este script existe porque em 11/09/2026 o GitHub Pages foi desligado e os dois
-workflows agendados sairam junto (eles publicavam o painel, e o painel carrega
-nome completo de colega). O codigo continuou funcionando, mas parou de rodar
-sozinho: o robo passou a depender de o Josemar lembrar de digitar o comando. Em
-15/09/2026 isso custou um prazo que so apareceu porque alguem abriu o painel a
-mao. O agendamento voltou, agora local, e este arquivo e o que a tarefa do
-Windows dispara.
-
-  .\rodar_diario.ps1              rodada da manha: le o AVA e manda o resumo
-  .\rodar_diario.ps1 -Modo alerta rodada do meio do dia: so fala se apareceu
-                                  prazo novo e perto
-  .\rodar_diario.ps1 -SemColeta   so refaz o painel com o que ja foi lido
-  .\rodar_diario.ps1 -Modo vigia  nao le o AVA: so confere se o painel local
-                                  ainda e de hoje, e reclama se nao for
-  .\rodar_diario.ps1 -Modo revisao segunda-feira: monta a revisao de prova da
-                                  semana que terminou (automacao\revisao_semanal.py)
-
-Canais de aviso, nesta ordem:
-  1. e-mail, se as variaveis SMTP_* estiverem no ambiente (o canal original);
-  2. notificacao do Windows, sempre que houver acao para hoje ou amanha.
-O segundo existe porque um agendador que roda em silencio nao resolve o
-problema que ele foi criado para resolver.
+  Sem modo: le o AVA e tenta mandar o resumo se o e-mail estiver configurado.
+  -Modo alerta: verifica prazos novos proximos.
+  -Modo vigia: verifica a idade do painel local.
+  -Modo revisao: monta a revisao das semanas encerradas.
+  -SemColeta: usa os dados locais para montar o painel.
 
 Uma coleta por vez, garantida por trava de arquivo em tmp\log\rodada.lock.
 Rodada que chega e encontra a trava tomada sai com 0 e diz isso no log: o AVA
 so aguenta uma sessao de cada vez, e duas leituras juntas derrubam as duas.
 
-As tarefas chamam este script por "conhost.exe --headless powershell.exe ...",
-e nao por powershell.exe direto. No Windows 11 com o Windows Terminal como
-console padrao, "-WindowStyle Hidden" e ignorado e cada rodada abria uma aba
-do Terminal na frente do que o Josemar estivesse fazendo (15/09/2026). O
-conhost sem janela resolve sem trocar o console padrao da maquina.
 #>
 [CmdletBinding()]
 param(
     [ValidateSet('diario', 'alerta', 'vigia', 'revisao')]
     [string]$Modo = 'diario',
     [switch]$SemColeta,
-    # Posto pelas tarefas do Agendador. Liga a guarda de "ja feita hoje", que
-    # existe por causa dos gatilhos de logon e desbloqueio. Rodada digitada a
-    # mao nao passa este switch e roda sempre.
     [switch]$Agendada
 )
+
+if ($Agendada) {
+    Write-Host '[Mentor UNIVESP] Disparo agendado ignorado. Modo manual.'
+    exit 0
+}
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -161,19 +142,8 @@ if urgentes:
     return ($texto -join "`n").Trim()
 }
 
-# Trava de rodada: uma coleta por vez nesta maquina. O arquivo e aberto com
-# posse exclusiva e so e solto quando o processo termina, inclusive quando o
-# Agendador o mata no limite de tempo (o Windows fecha o descritor junto).
-#
-# Isto existe por causa de 19/09/2026, no PC do trabalho. As tres tarefas tem
-# "StartWhenAvailable", que e o certo: maquina desligada as 07:30 nao perde a
-# rodada, ela roda quando liga. So que naquele dia o PC so foi ligado as
-# 14:44, e ai as duas rodadas atrasadas (07:30 e 13:00) dispararam **no mesmo
-# segundo**. Duas coletas ao mesmo tempo entram no AVA duas vezes, e o
-# MoodleSession da segunda derruba o da primeira; a primeira passou o resto do
-# tempo tentando reabrir pagina que voltava para o login, ate o Agendador
-# mata-la nos 40 minutos (codigo 0x40010004). Resultado: painel parado em
-# 18/09 e ninguem soube ate o vigia das 20h.
+# Leituras simultaneas podem invalidar a sessao uma da outra.
+# A trava de arquivo vale nesta maquina e o Windows a solta ao sair.
 $travaCaminho = Join-Path $logDir 'rodada.lock'
 $trava = $null
 function PegaTrava {
@@ -183,62 +153,6 @@ function PegaTrava {
     } catch {
         return $false
     }
-}
-
-# Guarda dos gatilhos de logon e desbloqueio da tela.
-#
-# Medido em 22/09/2026: o notebook ficou em suspensao moderna de 21/09 22:00 a
-# 22/09 15:17 e as rodadas das 07:30 e 13:00 NAO foram recuperadas, apesar do
-# StartWhenAvailable (NumberOfMissedRuns 1, LastRunTime do dia anterior). O
-# vigia so gritou as 15:26. Por isso diario, alerta e revisao tambem disparam
-# no logon e no desbloqueio, e esta guarda decide se ainda ha o que fazer:
-# antes do horario marcado nao faz nada (a tarefa do horario faz), rodada ja
-# feita no periodo sai quieta, e tentativa recente nao se repete. Sai sem
-# escrever no log de proposito: desbloqueio acontece dezenas de vezes por dia.
-function MarcaArq($nome) { Join-Path $logDir ($nome + '.txt') }
-function JaFeita($nome, $desde) {
-    $arq = MarcaArq ($nome + '_feita')
-    if (-not (Test-Path $arq)) { return $false }
-    try { return ([datetime]::ParseExact((Get-Content $arq -Raw).Trim(), 'yyyy-MM-dd', $null) -ge $desde) }
-    catch { return $false }
-}
-function MarcaFeita($nome) {
-    Set-Content -Path (MarcaArq ($nome + '_feita')) -Value (Get-Date -Format 'yyyy-MM-dd') -Encoding ASCII
-}
-function TentouHaPouco($nome, $horas) {
-    $arq = MarcaArq ($nome + '_tentativa')
-    if (Test-Path $arq) {
-        try {
-            $ultima = [datetime]::ParseExact((Get-Content $arq -Raw).Trim(), 'yyyy-MM-dd HH:mm', $null)
-            if (((Get-Date) - $ultima).TotalHours -lt $horas) { return $true }
-        } catch { }
-    }
-    Set-Content -Path $arq -Value (Get-Date -Format 'yyyy-MM-dd HH:mm') -Encoding ASCII
-    return $false
-}
-
-if ($Agendada -and $Modo -ne 'vigia') {
-    $agora = Get-Date
-    $horario = @{ diario = '07:30'; alerta = '13:00'; revisao = '10:00' }[$Modo]
-    if ($Modo -eq 'revisao') {
-        $desde = $agora.Date.AddDays(-(([int]$agora.DayOfWeek + 6) % 7))   # segunda desta semana
-        $cedo = ($agora.DayOfWeek -eq 'Monday') -and ($agora.TimeOfDay -lt [TimeSpan]$horario)
-        # Questionario por fazer ou esperando a resposta oficial do AVA: a
-        # revisao_semanal.py deixa esta marca e a revisao passa a diaria, para o
-        # gabarito da S4 (AVA fecha por volta de 04/11) nao chegar so em 09/11,
-        # primeiro dia de prova (26/10/2026).
-        if (Test-Path (MarcaArq 'revisao_diaria')) {
-            $desde = $agora.Date
-            $cedo = $agora.TimeOfDay -lt [TimeSpan]$horario
-        }
-        $espera = 3
-    } else {
-        $desde = $agora.Date
-        $cedo = $agora.TimeOfDay -lt [TimeSpan]$horario
-        $espera = 1
-    }
-    if ($cedo -or (JaFeita $Modo $desde)) { exit 0 }
-    if (TentouHaPouco $Modo $espera) { exit 0 }
 }
 
 Push-Location $repo
@@ -261,7 +175,7 @@ try {
         $codigo = Invoca 'vigia' @('automacao/vigia.py')
         if ($codigo -ne 0) {
             Invoca 'vigia --avisar' @('automacao/vigia.py', '--avisar') | Out-Null
-            Avisa 'Univesp: o guia parou de atualizar' 'A rodada de hoje nao aconteceu. Veja tmp\log\rodar_diario.log.'
+            Avisa 'Univesp: confira a data do guia' 'Atualizacao automatica pausada. Confira os prazos no AVA.'
             Escreve '=== vigia: guia CONGELADO ==='
             exit 1
         }
@@ -270,15 +184,7 @@ try {
     }
 
     if ($Modo -eq 'revisao') {
-        # Revisao semanal (segunda-feira): junta o material da semana que
-        # terminou e monta o corpo de revisao em privado\estudo.
-        #
-        # Semana ja feita e tentativa recente sao barradas pela guarda do
-        # inicio do script (gatilhos de logon e desbloqueio).
-
-        # Ela tambem entra no AVA, entao respeita a mesma trava; mas, em vez
-        # de desistir na hora, espera ate 40 minutos, porque na segunda ela
-        # costuma cair logo atras da rodada da manha.
+        # A revisao precisa de uma coleta de hoje. Espera a leitura em curso.
         $pegou = $false
         for ($i = 0; $i -lt 40; $i++) {
             if (PegaTrava) { $pegou = $true; break }
@@ -286,7 +192,7 @@ try {
             Start-Sleep -Seconds 60
         }
         if (-not $pegou) {
-            Escreve '=== revisao: trava nao soltou em 40 min; fica para a proxima segunda ==='
+            Escreve '=== revisao: trava nao soltou em 40 min; tente novamente mais tarde ==='
             exit 0
         }
         $resumoArq = Join-Path $logDir 'revisao_resumo.txt'
@@ -295,11 +201,8 @@ try {
         Remove-Item -LiteralPath $resumoArq -ErrorAction SilentlyContinue
         $codigo = Invoca 'revisao_semanal' @('automacao/revisao_semanal.py')
         if ($codigo -eq 4) {
-            # O retrato do AVA de hoje ainda nao saiu (rodada diaria atrasada
-            # pela suspensao). Nao e falha: libera a proxima tentativa e sai.
-            Remove-Item -LiteralPath (MarcaArq 'revisao_tentativa') -ErrorAction SilentlyContinue
-            Escreve '=== revisao: aguardo a rodada diaria de hoje ==='
-            exit 0
+            Escreve '=== revisao: atualize o guia de hoje antes de revisar ==='
+            exit 4
         }
         $resumo = if (Test-Path $resumoArq) { (Get-Content $resumoArq -Raw -Encoding UTF8) } else { '' }
         if ($resumo -and $resumo.Trim()) {
@@ -310,7 +213,6 @@ try {
             Escreve "=== revisao terminou com codigo $codigo ==="
             exit 1
         }
-        MarcaFeita 'revisao'
         Escreve '=== revisao terminou ==='
         exit 0
     }
@@ -334,14 +236,20 @@ try {
         Remove-Item Env:\LIMITE_HORAS -ErrorAction SilentlyContinue
         if ($recente) {
             Escreve '=== painel lido ha menos de 1,5h; alerta nao rele o AVA ==='
-            MarcaFeita 'alerta'
             exit 0
         }
     }
 
     $falhou = $null
     if (-not $SemColeta) {
-        if ((Invoca 'gerar_guia' @('automacao/gerar_guia.py')) -ne 0) { $falhou = 'gerar_guia' }
+        $codigo = Invoca 'gerar_guia' @('automacao/gerar_guia.py')
+        if ($codigo -in 2, 3) {
+            $motivo = if ($codigo -eq 3) { 'Sessao do AVA expirada' } else { 'Leitura parcial ou incompleta' }
+            Escreve "=== $motivo. Confira a data e os avisos no painel. ==="
+            Avisa "Univesp: $motivo" 'Confira os prazos diretamente no AVA.'
+            exit $codigo
+        }
+        if ($codigo -ne 0) { $falhou = 'gerar_guia' }
     } else {
         if ((Invoca 'render' @('automacao/gerar_guia.py', '--render-only')) -ne 0) { $falhou = 'render' }
     }
@@ -360,14 +268,6 @@ try {
     if ($Modo -eq 'alerta') { $argsEmail += '--alerta' }
     Invoca "e-mail ($Modo)" $argsEmail | Out-Null
 
-    # Aviso de nota nova do Portal do Aluno (17/11/2026). Vai ate o fim de
-    # dezembro para pegar tambem a nota do exame (14 a 17/12). Falha aqui nao
-    # derruba a rodada: o painel ja saiu e o script tenta de novo na proxima.
-    # O script nao imprime nota no log, so a contagem.
-    if ((Get-Date) -lt [datetime]'2027-01-01') {
-        Invoca 'aviso de notas' @('automacao/avisar_notas.py') | Out-Null
-    }
-
     $urgente = ResumoUrgente
     if ($urgente) {
         Avisa 'Univesp: vence hoje ou amanha' $urgente
@@ -375,7 +275,6 @@ try {
         Escreve 'Nada para hoje ou amanha; nao notifico na tela.'
     }
 
-    MarcaFeita $Modo
     Escreve '=== rodada terminou ==='
     exit 0
 } finally {

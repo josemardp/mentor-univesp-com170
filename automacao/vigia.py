@@ -38,8 +38,6 @@ from configuracao import BR_TZ
 # abrir-painel.ps1 serve em 127.0.0.1, e é dele que sai o carimbo do retrato.
 RETRATO_LOCAL = Path(__file__).resolve().parent.parent / "docs" / "data.json"
 PAINEL_LOCAL = "http://127.0.0.1:8790/"
-TAREFA_AGENDADA = "Univesp - guia diario"
-SCRIPT_DIARIO = Path(__file__).resolve().parent / "rodar_diario.ps1"
 LIMITE_HORAS_PADRAO = 16
 TEMPO_LIMITE_REDE = 30
 
@@ -129,9 +127,7 @@ def diagnostico(agora=None):
     if horas > limite:
         return True, (
             f"O guia é de {carimbo}, cerca de {int(horas)}h atrás. "
-            f"O robô devia reler todo dia, então mais de "
-            f"{int(limite)}h sem retrato novo quer dizer que as rodadas "
-            "pararam de acontecer."
+            f"Passou do limite de {limite:g}h. Confira os prazos diretamente no AVA."
         )
     return False, f"O guia é de {carimbo}, {int(horas)}h atrás."
 
@@ -139,18 +135,11 @@ def diagnostico(agora=None):
 def _corpo(texto):
     return (
         f"{texto}\n\n"
-        "Isto aqui é o vigia, não o robô. Ele não lê o AVA: só confere se o "
-        "guia continua sendo atualizado.\n\n"
-        "O que costuma ser:\n"
-        "- o computador ficou desligado na hora marcada: a tarefa só dispara "
-        "com a máquina ligada;\n"
-        "- a tarefa agendada do Windows foi desativada ou apagada;\n"
-        "- as credenciais do AVA venceram e toda rodada morre no login.\n\n"
-        "Onde olhar: Agendador de Tarefas do Windows, tarefa "
-        f"{TAREFA_AGENDADA!r}, aba Histórico.\n"
-        "Rodar na mão: powershell -ExecutionPolicy Bypass -File "
-        f"{SCRIPT_DIARIO}\n"
-        f"O guia: {PAINEL_LOCAL}\n"
+        "O vigia confere a idade do painel sem consultar o AVA. "
+        "A atualização automática está pausada.\n\n"
+        "Para atualizar o guia na pasta do projeto, execute "
+        "python automacao/gerar_guia.py e confira a data da leitura.\n"
+        f"Painel local em {PAINEL_LOCAL}\n"
     )
 
 
@@ -167,7 +156,7 @@ def avisar(texto):
     msg["From"] = user
     msg["To"] = para
     msg["Subject"] = (
-        f"[Univesp {datetime.now(BR_TZ):%d/%m}] o guia parou de atualizar"
+        f"[Univesp {datetime.now(BR_TZ):%d/%m}] confira a data do guia"
     )
     msg.set_content(_corpo(texto))
     with smtplib.SMTP(host, int(porta), timeout=45) as servidor:

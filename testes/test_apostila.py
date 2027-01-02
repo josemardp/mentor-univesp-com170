@@ -125,8 +125,8 @@ with tempfile.TemporaryDirectory() as tmp:
     resumo = A.montar_html("2026-4bim", [discs[1]], modo="resumo")
     checa('class="questao"' not in resumo and "Gabarito" not in resumo and "Conceitos-chave" in resumo,
           "resumo impresso não leva questões nem gabarito")
-    checa(".semana+.semana{break-before:page}" in resumo,
-          "cada semana começa em página nova no resumo")
+    checa('.semana+.semana{break-before:auto}' in resumo and ".semana+.semana{break-before:page}" not in resumo,
+          "o resumo não força uma página quase vazia a cada troca de semana")
 
     vistos = A.ja_vistos(Path(tmp) / "2026-4bim" / "soc100", 4)
     checa("Termo 0" in vistos and "Clifford Geertz" in vistos, "semana 4 recebe o que a semana 2 já definiu")

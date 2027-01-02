@@ -463,8 +463,14 @@ with tempfile.TemporaryDirectory() as tmp, patch.object(R, "DIARIA", Path(tmp) /
     checa(R.DIARIA.exists(), "marca da rodada diária criada")
     R.marcar_diaria([m_ok], date(2026, 11, 2))
     checa(not R.DIARIA.exists(), "marca some quando nada mais espera")
-checa("MarcaArq 'revisao_diaria'" in rotina and R.DIARIA.name == "revisao_diaria.txt",
-      "rodar_diario.ps1 lê a mesma marca que a revisão grava")
+checa(rotina.index("if ($Agendada)") < rotina.index("$logDir =") and
+      "exit 0" in rotina.split("if ($Agendada)", 1)[1].split("}", 1)[0],
+      "disparos antigos saem antes de abrir o log ou iniciar a revisão")
+configurador = (ROOT / "automacao" / "configurar_local.ps1").read_text(encoding="utf-8")
+checa("Disable-ScheduledTask" in configurador and
+      all(cmd not in configurador.lower() for cmd in
+          ("register-scheduledtask", "enable-scheduledtask", "start-scheduledtask")),
+      "atualizar os projetos preserva a pausa sem recriar nem disparar tarefas")
 
 print("\n" + "=" * 66)
 if falhas:

@@ -7,12 +7,14 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "automacao"))
 
+import gerar_guia as G
 import coletar as C  # noqa: E402
 import enviar_email as E  # noqa: E402
 import render as R  # noqa: E402
@@ -79,6 +81,15 @@ with tempfile.TemporaryDirectory() as tmp:
         checa(final["fontes_tentativa"]["avisos"] == 0, "tentativa falha tem telemetria separada")
         checa(final["snapshot_at"] == anterior["snapshot_at"], "pane não rejuvenesce o snapshot")
         checa(final["attempted_at"] != anterior["snapshot_at"], "hora da tentativa fica registrada")
+        with patch.object(G.render, "main", return_value=0) as montar, patch.object(sys, "argv", ["guia"]):
+            with contextlib.redirect_stdout(io.StringIO()):
+                incompleta = G.main()
+                C.coletar = lambda estado: (None, "session_expired")
+                expirada = G.main()
+            checa(incompleta == 2 and expirada == 3 and montar.call_count == 2,
+                  "gerar o HTML mantém o erro de coleta ou de sessão")
+            checa(json.loads(C.DATA_PATH.read_text(encoding="utf-8"))["snapshot_at"] == anterior["snapshot_at"],
+                  "sessão expirada mantém a data do último retrato válido")
     finally:
         C.DATA_PATH, C.ESTADO_PATH, C.coletar = data_antigo, estado_antigo, coletar_antigo
 
@@ -1999,7 +2010,7 @@ checa("não conseguiu terminar" in falha_txt.lower()
       "o aviso de falha diz que o robô parou e onde parou")
 checa("actions/runs/1" in falha_txt,
       "e leva direto para o log daquela rodada")
-checa("salvar_credenciais.bat" in falha_txt,
+checa("ambiente local" in falha_txt and "salvar_credenciais.bat" not in falha_txt,
       "com o passo a passo do caso mais comum, a sessão vencida")
 checa("cerca de 12h atrás" in falha_txt,
       "e diz de quando é o retrato que ficou publicado")

@@ -118,7 +118,7 @@ def main():
         )
         gravar_json(DATA_PATH, saida)
         print("SESSÃO EXPIRADA - mantive o último retrato e avisei no site.")
-        return 0
+        return 3
 
     fontes = resumo_fontes(dados)
     confiavel, problemas = validar_cobertura(dados, anterior)

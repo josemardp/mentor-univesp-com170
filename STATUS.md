@@ -1,10 +1,37 @@
 # STATUS - Guia diário do AVA (mentor-univesp)
 
-## 26/12/2026: tarefas do Agendador pausadas até a volta das aulas
+## 02/01/2027 | Modo manual por tempo indeterminado
+
+**Decisão atual.** Avaliar um repositório privado no GitHub antes de religar qualquer rotina. A volta às aulas não encerra a pausa. O repositório público continua como vitrine e o Pages permanece desligado. Não há coleta agendada no GitHub nem aviso automático de prazos neste PC.
+
+### Verificação e mudanças
+
+- O Agendador mostrou as quatro tarefas desativadas. A mensagem antiga dizia "em dia" mesmo assim. O configurador agora informa o estado, preserva os atalhos e pausa as tarefas deste projeto sem as recriar. O script da rodada ignora os disparos antigos, inclusive ao entrar ou desbloquear o Windows.
+- Entre 12 e 17/12, das 12 execuções do guia com código de sucesso, 11 tiveram leitura parcial e uma teve sessão expirada. De 18 a 26/12 as 19 tentativas falharam por falta do navegador esperado. O vigia não conseguiu enviar os oito avisos por e-mail. Fonte local do diagnóstico em `tmp/log/rodar_diario.log`. O último retrato é de 17/12 e não vale para conferir prazos novos.
+- O gerador agora devolve o erro mesmo quando consegue montar o HTML. Se faltar o Chromium do Playwright, usa o Chrome em perfil temporário. Os utilitários antigos de credenciais e sessão do Outlook agora encerram sem pedir ou enviar dados.
+- As 14 suítes passaram sem acesso ao AVA real. Foram testados o login fictício, a montagem dos PDFs e a pausa em quatro modos. O teste de paginação acompanha a decisão anterior de evitar páginas quase vazias. Nenhuma alteração visual.
+- Ver também [uso manual e função dos horários antigos](README.md#uso-manual).
+
+### Estudo de migração, ainda sem implantação
+
+**Recomendação.** Começar com um teste manual do guia em um repositório privado separado. Se funcionar, uma execução em cada dia letivo pela manhã, com horário de São Paulo fora da hora cheia. A revisão e as apostilas continuam sob demanda no PC, pois dependem do Drive montado, do Claude local e do acervo privado. Uma consulta adicional ao AVA fica por conta de quem precisar conferir mudanças no mesmo dia.
+
+1. Usar uma versão revisada e fixa do coletor. Primeiro testar com dados fictícios. Antes de autorizar a agenda, testar autenticação no AVA em ambiente limpo, conferir prazos e disciplinas e validar a entrega de um resumo privado. Interromper se o acesso exigir ação pessoal.
+2. Usar [Secrets do GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) só no repositório privado, com acesso mínimo. Logs apenas com resultado, duração e contagens. Sem Pages, cookies salvos, conteúdo acadêmico nos logs, anexos do painel ou commit de dados. Revisar as configurações antigas separadamente.
+3. Cada [execução hospedada](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) começa em ambiente novo. Testar primeiro um resumo completo dos prazos, sem depender do histórico local. Para voltar a detectar novidades, projetar armazenamento privado mínimo e testar a comparação entre duas execuções. Um painel local continua precisando de dados locais.
+4. Testar falhas de login, leitura parcial, e-mail indisponível e ausência de execução. O [agendamento do GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) pode atrasar ou perder disparos. Nenhuma execução deve anunciar "tudo em dia" com dados velhos. Um aviso de erro do próprio guia não detecta uma execução que nem começou.
+5. Referência de consumo para 30 dias, com uma execução por dia. As 11 leituras parciais locais tiveram mediana de 13 min e 16 s. Arredondar para 14 min dá 420 min, equivalentes a US$ 2,52 de uso de Linux padrão pela [tabela do GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions). A franquia é compartilhada. O tempo na nuvem, a instalação e novas tentativas ainda precisam de medição. Não houve contratação.
+
+### Pendências
+
+- [ ] Conferir a pausa no outro PC após ele receber esta versão.
+- [ ] Antes de qualquer reativação, decidir sobre o piloto privado, o canal de entrega e o tratamento das credenciais antigas. Conferir a franquia disponível e medir o custo real do piloto.
+- [ ] Antes de voltar a usar o guia, validar o login real e a qualidade da coleta no novo período letivo.
+
+## 26/12/2026: pausa inicial das tarefas (substituída em 02/01/2027)
 
 - Pedido do Josemar (D-045 da Gestão PJP). No PC do trabalho as 4 tarefas "Univesp" estão desativadas, com cópia em `D:\projetos-quarentena\2026-12-26-rotinas-enxugadas\`. No de casa, falta desativar.
-- Não rodar `automacao/configurar_local.ps1` antes de 01/02/2027: ele registra as tarefas de novo.
-- [ ] Religar as tarefas em um PC só e consertar o navegador do guia: no trabalho ele falhava desde 18/12 por falta do Chromium do Playwright (`python -m playwright install chromium`) (prazo 2027-02-01)
+- A orientação original de religar em fevereiro foi substituída pelo modo manual acima.
 
 ## 26/12/2026: navegador do AVA fecha quando fica parado
 

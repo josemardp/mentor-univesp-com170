@@ -16,6 +16,9 @@ try {
     if ($Atualizar) {
         Write-Host "Atualizando painel via coleta..." -ForegroundColor Yellow
         & python automacao\gerar_guia.py
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning 'Atualizacao incompleta. Confira a data do painel e os prazos no AVA.'
+        }
     }
 
     # Verifica se o servidor local ja esta respondendo

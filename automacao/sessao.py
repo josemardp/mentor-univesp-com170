@@ -75,7 +75,7 @@ def _fazer_login(page):
     senha = os.environ.get("AVA_SENHA")
     if not (usuario and senha):
         return False, ("sem AVA_USUARIO/AVA_SENHA configurados "
-                       "(rode automacao/salvar_credenciais.bat)")
+                       "(confira as variaveis de ambiente locais)")
 
     # Se o AVA ja nos jogou na tela de login, ficamos nela: navegar de novo
     # pode cair numa variante diferente do formulario.
@@ -153,7 +153,7 @@ def _fazer_login(page):
         pass
     if any(e in corpo for e in ERROS_LOGIN):
         return False, ("o AVA recusou usuario ou senha. A senha da Univesp pode ter "
-                       "mudado: rode automacao/salvar_credenciais.bat pra atualizar")
+                       "mudado. Confira as variaveis de ambiente locais.")
 
     # o AVA as vezes cai numa pagina intermediaria; confirma pelo painel
     try:
@@ -198,8 +198,7 @@ def _garantir_uma_vez(page):
 
     if not _tem_credenciais():
         return False, ("a sessao expirou e nao ha credenciais configuradas. "
-                       "Rode automacao/salvar_credenciais.bat pra o robo "
-                       "passar a se virar sozinho")
+                       "Confira AVA_USUARIO e AVA_SENHA no ambiente local.")
 
     print("  sessao expirada, fazendo login com as credenciais salvas...")
     ok, motivo = _fazer_login(page)

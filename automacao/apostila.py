@@ -624,9 +624,10 @@ def gerar(bimestre, pdf=True):
         (temporarios / saida.name).write_text(montar_html(bimestre, disciplinas), encoding="utf-8")
         feitos = [saida]
         if pdf:
+            from configuracao import abrir_navegador
             from playwright.sync_api import sync_playwright
             with sync_playwright() as pw:
-                navegador = pw.chromium.launch(headless=True)
+                navegador = abrir_navegador(pw)
                 try:
                     page = navegador.new_page()
                     for d in disciplinas:
